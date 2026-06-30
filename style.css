@@ -1,0 +1,145 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+/* SLIDER */
+.container {
+    display: flex;
+    width: 300vw;
+    height: 100vh;
+    transition: transform 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* PAGE */
+.page {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 🌸 BACKGROUND */
+.page:nth-child(1) {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+.page:nth-child(2) {
+    background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+}
+
+.page:nth-child(3) {
+    background: linear-gradient(135deg, #ffc0cb, #ffe4e1);
+}
+
+/* CARD (BIAR GAK POLOS) */
+.card {
+    width: 100%;
+    max-width: 350px;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+
+    animation: fadeUp 0.8s ease;
+}
+
+/* TEXT */
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* PHOTOBOOTH */
+.photobooth {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.photobooth img {
+    width: 90px;
+    height: 120px;
+    object-fit: cover;
+
+    border: 6px solid white;
+    border-radius: 10px;
+
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.photobooth img:nth-child(1) {
+    transform: rotate(-5deg);
+}
+.photobooth img:nth-child(2) {
+    transform: rotate(3deg);
+}
+.photobooth img:nth-child(3) {
+    transform: rotate(-2deg);
+}
+
+/* STICKER */
+.sticker {
+    width: 100px;
+    margin-top: 15px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* HINT SWIPE */
+.hint {
+    display: block;
+    margin-top: 15px;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* ANIMASI */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0);}
+    50% { transform: translateY(-8px);}
+}
+
+/* 📱 RESPONSIVE HP */
+@media (max-width: 400px) {
+    .card {
+        max-width: 300px;
+        padding: 20px;
+    }
+
+    .photobooth img {
+        width: 80px;
+        height: 110px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+}
